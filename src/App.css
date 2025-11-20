@@ -8,6 +8,14 @@
   background-color: #ffffff;
 }
 
+.home {
+  position :fixed;
+  display: flex;
+  margin: 20px;
+  padding: 20px;
+  background-color: #9333EA;
+}
+
 /* Top Bar Styles */
 .top-bar {
   display: flex;

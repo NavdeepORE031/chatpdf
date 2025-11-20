@@ -1,0 +1,247 @@
+.auth-container {
+  position: relative;
+  width: 100%;
+  max-width: 900px;
+}
+
+.auth-card {
+  position: relative;
+  display: flex;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+  min-height: 500px;
+}
+
+.auth-panel {
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  transition: transform 0.6s ease-in-out;
+}
+
+.signin-panel {
+  left: 0;
+  background: white;
+  z-index: 2;
+  transform: translateX(0);
+}
+
+.signup-panel {
+  left: 50%;
+  background: linear-gradient(135deg, #7c3aed 0%, #9333ea 100%);
+  z-index: 2;
+  transform: translateX(0);
+}
+
+.signup-form-panel {
+  left: 50%;
+  background: white;
+  z-index: 1;
+  transform: translateX(100%);
+}
+
+.signin-message-panel {
+  left: 0;
+  background: linear-gradient(135deg, #7c3aed 0%, #9333ea 100%);
+  z-index: 1;
+  transform: translateX(-100%);
+}
+
+.auth-card.flipped .signin-panel {
+  transform: translateX(-100%);
+  z-index: 1;
+}
+
+.auth-card.flipped .signup-panel {
+  transform: translateX(-100%);
+  z-index: 1;
+}
+
+.auth-card.flipped .signup-form-panel {
+  transform: translateX(0);
+  z-index: 2;
+}
+
+.auth-card.flipped .signin-message-panel {
+  transform: translateX(0);
+  z-index: 2;
+}
+
+.panel-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 60px 50px;
+  height: 100%;
+  text-align: center;
+}
+
+.signin-title {
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: #1f2937;
+  margin-bottom: 40px;
+  letter-spacing: -0.5px;
+}
+
+.signup-title {
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: white;
+  margin-bottom: 20px;
+  letter-spacing: -0.5px;
+}
+
+.signup-text {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 40px;
+  max-width: 280px;
+}
+
+.auth-form {
+  width: 100%;
+  max-width: 320px;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  background: #f9fafb;
+  color: #1f2937;
+  transition: all 0.3s ease;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: #7c3aed;
+  background: white;
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
+}
+
+.form-input::placeholder {
+  color: #9ca3af;
+}
+
+.form-footer {
+  text-align: right;
+  margin-bottom: 30px;
+}
+
+.forgot-link {
+  color: #6b7280;
+  font-size: 0.875rem;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.forgot-link:hover {
+  color: #7c3aed;
+}
+
+.signin-button {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, #7c3aed 0%, #9333ea 100%);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(124, 58, 237, 0.3);
+}
+
+.signin-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(124, 58, 237, 0.4);
+}
+
+.signin-button:active {
+  transform: translateY(0);
+}
+
+.signup-toggle-button {
+  padding: 12px 50px;
+  background: transparent;
+  color: white;
+  border: 2px solid white;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.signup-toggle-button:hover {
+  background: white;
+  color: #7c3aed;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(255, 255, 255, 0.3);
+}
+
+.signup-toggle-button:active {
+  transform: translateY(0);
+}
+
+.signup-content {
+  color: white;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .auth-card {
+    flex-direction: column;
+    min-height: auto;
+  }
+
+  .auth-panel {
+    position: relative;
+    width: 100%;
+    height: auto;
+    min-height: 500px;
+  }
+
+  .signin-panel,
+  .signup-panel,
+  .signup-form-panel,
+  .signin-message-panel {
+    left: 0;
+  }
+
+  .slide-left,
+  .slide-right {
+    transform: translateX(0);
+  }
+
+  .panel-content {
+    padding: 40px 30px;
+  }
+
+  .signin-title,
+  .signup-title {
+    font-size: 2rem;
+    margin-bottom: 30px;
+  }
+
+  .auth-form {
+    max-width: 100%;
+  }
+}
